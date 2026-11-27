@@ -6,7 +6,7 @@ Instala herramientas de Kali Linux en sistemas Debian/Ubuntu desde un único men
 
 ## Requisitos
 
-- Python 3.9 o superior
+- Python 3.10 o superior
 - Un sistema Debian/Ubuntu con `apt-get`
 - `gpg` y `dpkg-deb` (para verificar la clave del repositorio)
 

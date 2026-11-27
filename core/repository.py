@@ -8,8 +8,8 @@ import shutil
 import subprocess
 import tempfile
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
-from typing import Callable
 
 KEY_FINGERPRINT = "ED444FF07D8D0BF6"
 KEYRING_INDEX = "https://http.kali.org/kali/pool/main/k/kali-archive-keyring/"

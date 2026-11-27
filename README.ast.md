@@ -6,7 +6,7 @@ Instala ferramientes de Kali Linux en sistemes Debian/Ubuntu dende un únicu men
 
 # Requisitos
 
-- Python 3.9 o superior
+- Python 3.10 o superior
 - Un sistema Debian/Ubuntu con `apt-get`
 - `gpg` y `dpkg-deb` (pa verificar la clave del repositoriu)
 
