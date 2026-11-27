@@ -1,0 +1,16 @@
+[project]
+name = "katoolin"
+version = "3.0.0"
+description = "Install Kali Linux tools on Debian/Ubuntu systems"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

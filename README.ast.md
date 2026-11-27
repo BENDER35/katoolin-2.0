@@ -1,47 +1,86 @@
-![katoolin](https://cloud.githubusercontent.com/assets/8742190/9415562/83397aae-4840-11e5-8f72-28dfffcc70a9.png)
 # katoolin
-Instala automáticamente toes les ferramientes de Kali Linux.
 
-# Característiques
-- Añadir repositorios de Kali Linux
-- Quitar repositorios de Kali Linux
-- Instalar ferramientes de Kali Linux
+Instala ferramientes de Kali Linux en sistemes Debian/Ubuntu dende un únicu menú o dende la llinia de comandos.
+
+> **Avisu:** amestar repositorios de terceros pue desestabilizar el sistema. Katoolin afita la prioridá del repo de Kali a `100` pa nun sustituir paquetes de la base, pero usa `katoolin repo remove` cuando termines.
 
 # Requisitos
-- Python 2.7
-- Un sistema operativu (probáu n'Ubuntu)
+
+- Python 3.9 o superior
+- Un sistema Debian/Ubuntu con `apt-get`
+- `gpg` y `dpkg-deb` (pa verificar la clave del repositoriu)
 
 # Instalación
-- sudo su
-- git clone https://github.com/LionSec/katoolin.git && cp katoolin/katoolin.py /usr/bin/katoolin
-- chmod +x /usr/bin/katoolin
-- sudo katoolin 
 
-# Videu
-https://www.youtube.com/watch?v=8VxCWVoZEEE
+```bash
+git clone https://github.com/BENDER35/katoolin-2.0.git
+cd katoolin-2.0
+sudo python3 katoolin.py
+```
 
 # Usu
-- Escribir el númberu d'una ferramiente va instalala
-- Escribir 0 va instalar toes les ferramientes de Kali Linux
-- back : Volver
-- gohome : Dir al menú principal
-- Al instalar armitage, tamién s'instala metasploit
 
-# Avisu
-Enantes d'actualizar el to sistema, quita tolos repositorios de Kali Linux pa evitar cualquier problema.
+Ensin argumentos ábrese'l menú interactivu:
 
-# ¿Tengo duldes!
+```bash
+sudo python3 katoolin.py
+```
 
-Visita https://github.com/LionSec/katoolin/issues
+Comandos del menú:
 
-# Donaciones
-- Paypal : https://www.paypal.me/lionsec
-- skrill : informatica98es@gmail.com
+| Comandu | Acción |
+| --- | --- |
+| `1`, `show` | Ver categoríes |
+| `load <n|slug>` | Cargar una categoría |
+| `<n>` | Instalar una ferramiente de la categoría actual |
+| `99`, `0`, `all` | Instalar tola categoría |
+| `search <testu>` | Buscar ferramientes |
+| `repo status|add|remove|update` | Xestionar el repo de Kali |
+| `2`, `update` | Actualizar katoolin (`git pull --ff-only`) |
+| `back`, `gohome` | Volver al menú principal |
+| `3`, `help` | Ayuda |
+| `4`, `exit` | Salir |
 
+Tamién pue usase la CLI ensin interactuar:
 
-# Contautu
-- Páxina web : https://neodrix.com
-- Youtube : https://youtube.com/inf98es
-- Facebook : https://facebook.com/in98
-- Twitter: @LionSec1
-- Email : informatica98es@gmail.com
+```bash
+sudo python3 katoolin.py --list
+sudo python3 katoolin.py --search nmap
+sudo python3 katoolin.py --install nmap
+sudo python3 katoolin.py --category web_applications --yes
+sudo python3 katoolin.py --all --yes
+sudo python3 katoolin.py --repo status
+sudo python3 katoolin.py --repo remove
+```
+
+Amesta `--dry-run` a cualquier operación pa ver los comandos ensin executalos, y `--no-color` pa entornos ensin ANSI.
+
+# Cambeos nesta versión
+
+- Migración completa a Python 3; `katoolin.py` ye solo l'entry point.
+- Menús como máquina d'estaos: `back`/`gohome` ya nun xeneren recursión.
+- Toes les órdenes esternes usen llistes d'argumentos (`subprocess.run`), ensin `os.system` nin shell.
+- Llista única de ferramientes en `core/categories.py`; menús, busca ya instalación xenerense dende esa fonte.
+- Repositoriu Kali con clave verificada, archivu `.sources` propiu y prioridá baxa; nunca se toca `/etc/apt/sources.list`.
+- Les ferramientes que nun son paquetes apt clónense ensin executar códigu remotu, o amuesen instrucciones manuales.
+- CLI non interactiva, `--dry-run`, llimpieza automática del repo en sesiones interactives y manexu llimpiu de `Ctrl+C`.
+
+# Desarrollu
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install pytest ruff
+python3 -m pytest
+ruff check core katoolin.py tests
+```
+
+# Espeyos
+
+- GitHub: https://github.com/BENDER35/katoolin-2.0
+- GitLab: https://gitlab.com/essential_repos/katoolin-2.0
+
+La sincronización GitHub → GitLab faise con GitHub Actions y la inversa con un push mirror nativu de GitLab.
+
+# Proyeutu orixinal
+
+Creadu por [LionSec](https://github.com/LionSec/katoolin).
