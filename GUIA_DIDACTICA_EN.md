@@ -1,0 +1,63 @@
+# Didactic guide: katoolin
+
+[Español](README.md) · [English](README_EN.md) · [Bable/Asturianu](README_AST.md) · [Guía ES](GUIA_DIDACTICA.md) · [Guía EN](GUIA_DIDACTICA_EN.md) · [Guía AST](GUIA_DIDACTICA_AST.md)
+
+## Goal
+
+Learn how to use `core/categories.py` step by step, understand each option and verify the result.
+
+## Before you start
+
+Instala herramientas de Kali Linux en sistemas Debian/Ubuntu desde un único menú o desde la línea de comandos.
+
+## Step 1. Prepare the environment
+
+```bash
+git clone https://github.com/BENDER35/katoolin-2.0.git
+cd katoolin-2.0
+chmod +x core/categories.py
+```
+
+## Step 2. Test safely
+
+Run the help or dry-run mode first (if available) and read the output:
+
+```bash
+./core/categories.py --help
+```
+
+## Step 3. Run a real case
+
+```bash
+git clone https://github.com/BENDER35/katoolin-2.0.git
+cd katoolin-2.0
+sudo python3 katoolin.py
+```
+
+## Step 4. Verify
+
+- Check the generated files and terminal output.
+- Run `git status` to confirm no unexpected changes.
+- If something fails, rerun with `--help` and review the requirements.
+
+## Exercises
+
+1. Run the script with each main option and note the differences.
+2. Change one parameter and explain how the result changes.
+3. Restore the initial state with `git checkout -- .`.
+
+## Troubleshooting
+
+| Symptom | Action |
+|---|---|
+| `Permission denied` | `chmod +x core/categories.py` |
+| Missing Python module | `python3 -m pip install <module>` |
+| Mirror not syncing | Check `GITLAB_TOKEN` / `GH_TOKEN` secrets |
+
+## Glossary
+
+- **script**: file with instructions to automate a task.
+- **mirror**: identical copy of the repository on another platform.
+- **dry-run**: simulation that changes nothing.
+
+For more context: Instala herramientas de Kali Linux en sistemas Debian/Ubuntu desde un único menú o desde la línea de comandos..
