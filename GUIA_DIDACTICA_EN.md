@@ -61,3 +61,9 @@ sudo python3 katoolin.py
 - **dry-run**: simulation that changes nothing.
 
 For more context: Instala herramientas de Kali Linux en sistemas Debian/Ubuntu desde un único menú o desde la línea de comandos..
+
+## Appendix: Windows
+
+1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
+2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
+3. Verify with `git status` and `git ls-remote` on both platforms.
