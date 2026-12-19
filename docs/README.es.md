@@ -1,5 +1,7 @@
 # katoolin-2.0
 
+![Logo](logo.svg)
+
 Proyecto **katoolin-2.0**, disponible para Linux, Windows, Android (APK) y Termux.
 
 - Código: https://github.com/BENDER35/katoolin-2.0
